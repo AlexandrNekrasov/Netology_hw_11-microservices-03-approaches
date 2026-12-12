@@ -1,0 +1,27 @@
+sources:
+  docker_logs:
+    type: docker_logs
+    docker_host: unix:///var/run/docker.sock
+
+transforms:
+  clean_labels:
+    type: remap
+    inputs:
+      - docker_logs
+    source: |
+      del(.label)
+
+sinks:
+  elasticsearch:
+    type: elasticsearch
+    inputs:
+      - clean_labels
+    endpoints:
+      - http://elasticsearch:9200
+    mode: bulk
+    bulk:
+      index: "docker-logs-%Y.%m.%d"
+    auth:
+      strategy: basic
+      user: elastic
+      password: qwerty123456

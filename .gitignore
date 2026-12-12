@@ -1,0 +1,14 @@
+# Секреты
+.env
+
+# Тестовые артефакты
+out.png
+Screenshot_2.png
+
+# Мусор
+__pycache__/
+*.pyc
+node_modules/
+.idea/
+.vscode/
+*.log
